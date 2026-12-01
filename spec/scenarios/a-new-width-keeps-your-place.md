@@ -39,10 +39,12 @@ adapter's problem.
 
 ## How a place is observed
 
-`topBlock` is the paragraph at the reading line: the one the line falls in,
-where a paragraph whose top is on the line counts as at it. "The same
-paragraph" is exact, as [`README.md`](README.md) requires. The paragraph next
-to it is a failure, at either width.
+`topBlock` is the paragraph at the reading line, by
+[the current-paragraph rule](../reader.md#the-current-paragraph-rule) and no
+other: the first paragraph whose leading edge is at or below the line, or else
+the one straddling it. "The same paragraph" is exact, as
+[`README.md`](README.md) requires. The paragraph next to it is a failure, at
+either width.
 
 ## Steps
 
@@ -60,7 +62,6 @@ saved a position.
 **5. Read forward several screens with genuine input.** The page settles.
 Capture the paragraph at the reading line as **S** and the one after it as
 **T**.
-
 **6. Make the reader wide.** S is still at the reading line. The place kept is
 the one the reader scrolled to, not the landing from step 1.
 
