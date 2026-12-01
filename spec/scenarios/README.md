@@ -169,3 +169,6 @@ every unfinished client its intentional red test immediately.
 - [`link-handoff.md`](link-handoff.md) — a supported public passage link opens
   the native client at that passage cold, warm, or through activity
   continuation; an unsupported URL stays unchanged in the browser.
+- [`a-new-width-keeps-your-place.md`](a-new-width-keeps-your-place.md) — turn
+  the device or resize the window and the paragraph at the reading line stays
+  there; a width change never saves a position or moves a saved one.
