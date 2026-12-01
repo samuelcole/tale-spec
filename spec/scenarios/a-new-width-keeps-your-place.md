@@ -24,12 +24,15 @@ width yet.
 - A prose book with a passage **P** many screens into it, which a passage link
   can open, and enough prose before P to read several screens from the start
   without reaching it.
-- Two widths, **narrow** and **wide**, that give the column different line
-  breaks. Where the platform can, narrow is under 640 points and wide is 640
-  or more, so the change also changes the size of the body type: a browser
-  window, or a phone turned from portrait to landscape. A tablet is 640 or
-  more either way up, so turning one changes the measure alone, and it still
-  runs every step. The adapter records both widths, and the height it keeps.
+- Two widths, **narrow** and **wide**: the device's portrait and landscape,
+  or two sizes of a window. Where the platform can, narrow is under 640
+  points and wide is 640 or more, so the change rewraps every line and
+  changes the size of the body type: a browser window, or a phone turned
+  from portrait to landscape. A tablet is 640 or more either way up, and its
+  column may be capped at the same measure in both, so turning one can change
+  only the margins and the height. It still runs every step: a turn that
+  rewraps nothing must move nothing. The adapter records both widths, and the
+  height of each.
 - Ordinary reading conditions: default type size, no narration playing.
 
 ## Changing the width
