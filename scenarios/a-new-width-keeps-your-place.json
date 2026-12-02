@@ -1,0 +1,59 @@
+{
+  "format": "tale-surface-scenario",
+  "version": 1,
+  "id": "a-new-width-keeps-your-place",
+  "title": "A new width keeps your place",
+  "steps": [
+    {
+      "id": "open-the-passage-narrow",
+      "action": { "op": "open-passage", "clean": true, "passage": "P", "width": "narrow" },
+      "expect": { "topBlock": { "equals": "P" } }
+    },
+    {
+      "id": "widen-at-the-passage",
+      "action": { "op": "change-width", "width": "wide" },
+      "expect": { "topBlock": { "equals": "P" } }
+    },
+    {
+      "id": "narrow-at-the-passage",
+      "action": { "op": "change-width", "width": "narrow" },
+      "expect": { "topBlock": { "equals": "P" } }
+    },
+    {
+      "id": "the-landing-saved-nothing",
+      "action": { "op": "end-session-and-open-book" },
+      "expect": {
+        "cover": { "equals": "on-screen" },
+        "position": { "equals": "start" }
+      }
+    },
+    {
+      "id": "read-forward",
+      "action": { "op": "read-forward", "extent": "several-screens" },
+      "expect": {
+        "readingExtent": { "equals": "several-screens" },
+        "settled": { "equals": true }
+      },
+      "capture": { "stoppedAt": "topBlock", "successor": "successor" }
+    },
+    {
+      "id": "widen-where-you-read",
+      "action": { "op": "change-width", "width": "wide" },
+      "expect": { "topBlock": { "equals": { "ref": "stoppedAt" } } }
+    },
+    {
+      "id": "narrow-where-you-read",
+      "action": { "op": "change-width", "width": "narrow" },
+      "expect": { "topBlock": { "equals": { "ref": "stoppedAt" } } }
+    },
+    {
+      "id": "the-saved-place-is-yours",
+      "action": { "op": "end-session-and-open-book" },
+      "expect": {
+        "cover": { "equals": "above-screen" },
+        "topBlock": { "equals": { "ref": "successor" } },
+        "dimBoundary": { "equals": { "ref": "stoppedAt" } }
+      }
+    }
+  ]
+}
